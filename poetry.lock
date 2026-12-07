@@ -2581,14 +2581,14 @@ testing = ["check_manifest", "pyroma", "pytest (>=4.3)", "pytest-cov", "pytest-m
 
 [[package]]
 name = "unleashclient"
-version = "6.7.0"
+version = "6.9.1"
 description = "Python client for the Unleash feature toggle system!"
 optional = false
 python-versions = ">=3.8"
 groups = ["main"]
 files = [
-    {file = "unleashclient-6.7.0-py3-none-any.whl", hash = "sha256:1fbf4bc66ec9b952e0131012f954adfc1d476d54ad320905bc5f4fdea963a9fc"},
-    {file = "unleashclient-6.7.0.tar.gz", hash = "sha256:a34649ef2232c3e0e18232b2067c07dd0bf474b977efc67c8806d816418ebe29"},
+    {file = "unleashclient-6.9.1-py3-none-any.whl", hash = "sha256:aaebbbe4883217e324c4e945c2a039df089f210544f268e4a8f3d349cb04c27a"},
+    {file = "unleashclient-6.9.1.tar.gz", hash = "sha256:e58396c8e85762eb4beb8da6e3321fd2eba9378a622c1fe9873dee9a5e5e1bfd"},
 ]
 
 [package.dependencies]
@@ -2600,7 +2600,10 @@ mmh3 = "*"
 python-dateutil = "*"
 requests = "*"
 semver = "<4.0.0"
-yggdrasil-engine = ">=1.3.0"
+yggdrasil-engine = ">=2.0.0,<3.0.0"
+
+[package.extras]
+async = ["aiohttp (>=3.9)"]
 
 [[package]]
 name = "urllib3"
@@ -2658,60 +2661,60 @@ watchdog = ["watchdog (>=2.3)"]
 
 [[package]]
 name = "yggdrasil-engine"
-version = "1.3.0"
+version = "2.0.1"
 description = "Engine for evaluating Unleash feature flags"
 optional = false
 python-versions = "<4.0,>=3.8"
 groups = ["main"]
 files = [
-    {file = "yggdrasil_engine-1.3.0-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:838880e916da4af97c10ff38e1845ef38ed91201c2868e3275e1372c8979a3ca"},
-    {file = "yggdrasil_engine-1.3.0-cp310-abi3-macosx_11_0_x86_64.whl", hash = "sha256:8d23e865a82b47bac7a59376fd4f0e000ae8b3b4e25fc27a5554f00093f2ff75"},
-    {file = "yggdrasil_engine-1.3.0-cp310-abi3-manylinux2014_aarch64.whl", hash = "sha256:bf78418d4b66c4ec888fa9444061c65358df013105f85d7ddcd64fe78e23f38d"},
-    {file = "yggdrasil_engine-1.3.0-cp310-abi3-manylinux2014_x86_64.whl", hash = "sha256:8a244b6084dfd1bb15dd862cecd82f3a69d26c233e3b60d63c4b31b224d92257"},
-    {file = "yggdrasil_engine-1.3.0-cp310-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:1a332da70a8efaaed9b603676efa5dac7ed6e4f4cb4524bc3712bd4ea90c4186"},
-    {file = "yggdrasil_engine-1.3.0-cp310-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:48a027b7c54e2837988e07a44c77ddd6e2d68aac98e8289b0d75a6a4e4f6f0da"},
-    {file = "yggdrasil_engine-1.3.0-cp310-abi3-win_amd64.whl", hash = "sha256:afa6c9a454b79126048a62fced3862c0608d74a466f172625924bb28108b5ff4"},
-    {file = "yggdrasil_engine-1.3.0-cp310-abi3-win_arm64.whl", hash = "sha256:bf2abdd70976ff95b8f72cc4e8a63968702cadbdac035f7924dcffb314042482"},
-    {file = "yggdrasil_engine-1.3.0-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:80aba2cd6bf06434bbe996e384434c4fa1f5e7371a46ef5deeb1c8c34afe7fe4"},
-    {file = "yggdrasil_engine-1.3.0-cp311-abi3-macosx_11_0_x86_64.whl", hash = "sha256:ac81c0a4e6120bee6e3c3049420ab7b44415d9fd876d1ae549206fb582d82a4d"},
-    {file = "yggdrasil_engine-1.3.0-cp311-abi3-manylinux2014_aarch64.whl", hash = "sha256:8946d23a0883012a5e3404643f210e8cf654030af87722262ad28e92fb07aa76"},
-    {file = "yggdrasil_engine-1.3.0-cp311-abi3-manylinux2014_x86_64.whl", hash = "sha256:66c1d03edb846a0fc1a622685ee80ae9552fd1ddd21d41524466dc8fe914b37c"},
-    {file = "yggdrasil_engine-1.3.0-cp311-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:928230be698325d9fdc8a01b477c5948b86e979897a54f6fa6030f4a1d334bc5"},
-    {file = "yggdrasil_engine-1.3.0-cp311-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:f632266983af11bc572d9cf29e8baeeae4c96f736a764034ca82dea7e6640cbc"},
-    {file = "yggdrasil_engine-1.3.0-cp311-abi3-win_amd64.whl", hash = "sha256:8096fdf4674987d9c1d3f72b8a86e81121cbed25f74d66d4413460556f56ea3c"},
-    {file = "yggdrasil_engine-1.3.0-cp311-abi3-win_arm64.whl", hash = "sha256:3b0df9e6ab138f0dfc4cf2d88ae060b360060ef7fc239ab64a808ec56e450567"},
-    {file = "yggdrasil_engine-1.3.0-cp312-abi3-macosx_11_0_arm64.whl", hash = "sha256:19d1136cab1963f7cc3d1926f6cbcfc42de1f5c8c0e4d8d6e68765768d8ed238"},
-    {file = "yggdrasil_engine-1.3.0-cp312-abi3-macosx_11_0_x86_64.whl", hash = "sha256:6f0b7aa3be0aaf28cee7b7f3428922d4735f72533052aad6e4187f7814ba56f0"},
-    {file = "yggdrasil_engine-1.3.0-cp312-abi3-manylinux2014_aarch64.whl", hash = "sha256:28dde2312ccd778d32c94103b2c8332a72c077b834b55d8408a334a736460f53"},
-    {file = "yggdrasil_engine-1.3.0-cp312-abi3-manylinux2014_x86_64.whl", hash = "sha256:b13a49c29d676b4674ee9362eedb86491332d4d2da07afb9ea2140a1b05e8a90"},
-    {file = "yggdrasil_engine-1.3.0-cp312-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:ca0d5493e365ee2ccc9b69434c34986d5616e8277ed8609a9e307a101c4e0a23"},
-    {file = "yggdrasil_engine-1.3.0-cp312-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:b21708fb0389d2fc240b35377c7821571ecba93ef4e0a01a8d15e53f016d4971"},
-    {file = "yggdrasil_engine-1.3.0-cp312-abi3-win_amd64.whl", hash = "sha256:ab3a3f024c7c2d692bbdc8e1467bd16aa98b5d30ed33938fbde61ed0f3e4ea97"},
-    {file = "yggdrasil_engine-1.3.0-cp312-abi3-win_arm64.whl", hash = "sha256:8da87fcd93d6ccbab5d3a2d2aaf54b447265be61b19f65ba6044986f35798f99"},
-    {file = "yggdrasil_engine-1.3.0-cp313-abi3-macosx_11_0_arm64.whl", hash = "sha256:4a700c1711e0db80d57bd5e5fe32f537d7cf999e92e0d1c5b086ce5a17e69f98"},
-    {file = "yggdrasil_engine-1.3.0-cp313-abi3-macosx_11_0_x86_64.whl", hash = "sha256:a69049ca69abae3945a0d9811e4f8aa6b94e5ab12af1ff32cdf9b2bd30e41e67"},
-    {file = "yggdrasil_engine-1.3.0-cp313-abi3-manylinux2014_aarch64.whl", hash = "sha256:b07d0ecd58a36d7c25c3708526900a34d5f4ccb77cd822ec27f17a6952f6278a"},
-    {file = "yggdrasil_engine-1.3.0-cp313-abi3-manylinux2014_x86_64.whl", hash = "sha256:a2cacdf5ee7eb942e0b09e0a76e6d28460cd528c961126b01c58d2dcd4b14ea3"},
-    {file = "yggdrasil_engine-1.3.0-cp313-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:91d28e7d8838b14722f6165cd19b3ae8cea711a43485f2260f988d922c2b84ea"},
-    {file = "yggdrasil_engine-1.3.0-cp313-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:18a493f539408ec262be315d40f58e1da899fea6b1be18695516469352c42ac7"},
-    {file = "yggdrasil_engine-1.3.0-cp313-abi3-win_amd64.whl", hash = "sha256:3ec38c4be410618d9826749f275f451cc07dce426413e3576ef7b6a6db1474e2"},
-    {file = "yggdrasil_engine-1.3.0-cp313-abi3-win_arm64.whl", hash = "sha256:1704c458dfe3dbc4a8655a5271b2bef7264d8d7b392f7e02194ff3171d3c7538"},
-    {file = "yggdrasil_engine-1.3.0-cp38-abi3-macosx_11_0_arm64.whl", hash = "sha256:e073a0ecf15fee1315db1bd02baadd0c1309b67188a16bf23a50456b2f7be951"},
-    {file = "yggdrasil_engine-1.3.0-cp38-abi3-macosx_11_0_x86_64.whl", hash = "sha256:037eff18de77e9b357829d3dd5cc4ee5bd5aaf0eb949cd87e163790bd319cc27"},
-    {file = "yggdrasil_engine-1.3.0-cp38-abi3-manylinux2014_aarch64.whl", hash = "sha256:d005998f66048e637b17b6a169bc009d55d9c26d10dfaada2e7fe296eadfd599"},
-    {file = "yggdrasil_engine-1.3.0-cp38-abi3-manylinux2014_x86_64.whl", hash = "sha256:84f6168452c062df2386e7ebd858066f8a82562531c4be37b5024634a6ece9eb"},
-    {file = "yggdrasil_engine-1.3.0-cp38-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:1ab1b8f457e55b49eaa86dd1c42ab8ff45d0e6f5ec7be31cfed6c698f0c44e75"},
-    {file = "yggdrasil_engine-1.3.0-cp38-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:a5f7da76799391a4ae1462223229092b91bef863626ce3f662027a0321513a27"},
-    {file = "yggdrasil_engine-1.3.0-cp38-abi3-win_amd64.whl", hash = "sha256:0113ba088babf7cced92f88c64ec9ea3e28692c705fedab5b3262f3bcfc492ba"},
-    {file = "yggdrasil_engine-1.3.0-cp38-abi3-win_arm64.whl", hash = "sha256:02a6cbe73892b5a574fd3962ff692e00e6ed51af5ba4f8f1ea6745392cfd5fac"},
-    {file = "yggdrasil_engine-1.3.0-cp39-abi3-macosx_11_0_arm64.whl", hash = "sha256:de45a251ceeed07818735ce894c781d7a142a60718fbff76419eae66b9859a94"},
-    {file = "yggdrasil_engine-1.3.0-cp39-abi3-macosx_11_0_x86_64.whl", hash = "sha256:b1996338ff1a1dca2dfb337ee111487f4c92351cb31d94e3badb8a97524be4c3"},
-    {file = "yggdrasil_engine-1.3.0-cp39-abi3-manylinux2014_aarch64.whl", hash = "sha256:93e9fa8639c1a887e0175823316eb986ee58ec94999ebadbf0cc4bc84b085410"},
-    {file = "yggdrasil_engine-1.3.0-cp39-abi3-manylinux2014_x86_64.whl", hash = "sha256:049b407a23fabacface173abd802340922246cea6c9b9842af5926742fbf5572"},
-    {file = "yggdrasil_engine-1.3.0-cp39-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:778c15dc202b83472407f83622e52612a58ae979c2c8240aec1277dab6f3d407"},
-    {file = "yggdrasil_engine-1.3.0-cp39-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:fe2f98703fbb8b04aac05de5491a85d6e5263c1944c66dbb9253d1395d6e9935"},
-    {file = "yggdrasil_engine-1.3.0-cp39-abi3-win_amd64.whl", hash = "sha256:324f69da1314aaa1e81fbf7dd4ca6b2e241f2b1ce8bc2e018cf17b4193f6523f"},
-    {file = "yggdrasil_engine-1.3.0-cp39-abi3-win_arm64.whl", hash = "sha256:ecbc7db34359958bcf30b9ad5ab1f68c1114d19cb47b14f2c1a341a1468cd73c"},
+    {file = "yggdrasil_engine-2.0.1-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:92936e7b5ac5b94ea0d68d4915ce7f86f2b77468419cc77a5397112ef5cb1d40"},
+    {file = "yggdrasil_engine-2.0.1-cp310-abi3-macosx_11_0_x86_64.whl", hash = "sha256:2aeabe000118d7b14379db74786ddb8cde26c984d5a3363c9d17fd8ff985b77d"},
+    {file = "yggdrasil_engine-2.0.1-cp310-abi3-manylinux2014_aarch64.whl", hash = "sha256:0b5d80eeb4bac2206cd88f28f8dbd4421dee604d2ef2fb14eb99acb3e26db4da"},
+    {file = "yggdrasil_engine-2.0.1-cp310-abi3-manylinux2014_x86_64.whl", hash = "sha256:99d4071c2e4fd7a0b1d5552bf6f58dc251a7e1c0cfb84f458ff71883fcb9bdb5"},
+    {file = "yggdrasil_engine-2.0.1-cp310-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:1b5fae03328451c942ec303c31ebd83af5ef4968db26830f8c11a475b58c0dd3"},
+    {file = "yggdrasil_engine-2.0.1-cp310-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:7060a3fa5ffbcb846aa6853284ada5f5d84986ab5a732692cfdcb02671d82bba"},
+    {file = "yggdrasil_engine-2.0.1-cp310-abi3-win_amd64.whl", hash = "sha256:dd385ea1567833f043005488d1d11a90d9a0ab7f7db22307aa25e1e49bd08459"},
+    {file = "yggdrasil_engine-2.0.1-cp310-abi3-win_arm64.whl", hash = "sha256:f555c23b9f0241d19f374f8635f8a83f725a0a1f086585a267021ed48074069c"},
+    {file = "yggdrasil_engine-2.0.1-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:b3de67b22513e9371c015441e80b22bc3249cb2cee429f6b3e316a04c4327b5c"},
+    {file = "yggdrasil_engine-2.0.1-cp311-abi3-macosx_11_0_x86_64.whl", hash = "sha256:ce85f886e891db22fa653235dc3e5203e12f0835f9c1a68943df697fc3b71c87"},
+    {file = "yggdrasil_engine-2.0.1-cp311-abi3-manylinux2014_aarch64.whl", hash = "sha256:09d7111cc3e82ec874a205fedf8006fcf5b4dbc51ff141f4b8e6d0626b55108c"},
+    {file = "yggdrasil_engine-2.0.1-cp311-abi3-manylinux2014_x86_64.whl", hash = "sha256:71d92271138ce32ae68cc7e806140072c427c56783c0a1fa933e519b709c3abe"},
+    {file = "yggdrasil_engine-2.0.1-cp311-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:7492b283966899dba2069a4be144fd12e20165ce01571bf365963dabe77d1453"},
+    {file = "yggdrasil_engine-2.0.1-cp311-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:929fdd0f20c9e66336b7bcabe79b3520943dc983f9813f9e9ef994a630dd8d47"},
+    {file = "yggdrasil_engine-2.0.1-cp311-abi3-win_amd64.whl", hash = "sha256:f5b985e9fdfc06838387b29de5d379bcc7e3533dda7beaa0706427622a739dac"},
+    {file = "yggdrasil_engine-2.0.1-cp311-abi3-win_arm64.whl", hash = "sha256:0a71789b04142d1536324c68190b5cd8d5375b8bdaaf45faa4b39c7d3a3b7d07"},
+    {file = "yggdrasil_engine-2.0.1-cp312-abi3-macosx_11_0_arm64.whl", hash = "sha256:08eb5fefdfade3fcb7ab2811ac733cc4bd3b01320f5c9e393affe2e6a4da62d8"},
+    {file = "yggdrasil_engine-2.0.1-cp312-abi3-macosx_11_0_x86_64.whl", hash = "sha256:4f886b9f6fd0b7522df0cebe7c10cfb83dc564568a970f8bcb1e846720d329c5"},
+    {file = "yggdrasil_engine-2.0.1-cp312-abi3-manylinux2014_aarch64.whl", hash = "sha256:8fc3c9cfa093b83a13fccbf35d2b4f7cc26a6bcf7848aa5ebcd9d964cc2b8614"},
+    {file = "yggdrasil_engine-2.0.1-cp312-abi3-manylinux2014_x86_64.whl", hash = "sha256:caa39ee6581fbe4ff35b952f4f5c5a0369cdeec78766c43c6e64a05425a12de2"},
+    {file = "yggdrasil_engine-2.0.1-cp312-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:dec9e8c6ff172ef8e2125a61370e8cc9fbc7c3d62c555343c38b2c3da63ebe36"},
+    {file = "yggdrasil_engine-2.0.1-cp312-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:32d5e24ba46379c6d1d402927e4afedae0b2ec2e663ec00801d14352a9983b1e"},
+    {file = "yggdrasil_engine-2.0.1-cp312-abi3-win_amd64.whl", hash = "sha256:273d257d52765814fe6eb38a88cf5d6a9131235557a994ec23caddf24e32b671"},
+    {file = "yggdrasil_engine-2.0.1-cp312-abi3-win_arm64.whl", hash = "sha256:b086f42f6292473d634d2e292a0264ad88c80e516da343dc3de29edc0cbdad16"},
+    {file = "yggdrasil_engine-2.0.1-cp313-abi3-macosx_11_0_arm64.whl", hash = "sha256:f1403249eb2b7e702b930384a7bd190c3ae3fbe442698d39e5652d6e6ad589ca"},
+    {file = "yggdrasil_engine-2.0.1-cp313-abi3-macosx_11_0_x86_64.whl", hash = "sha256:e879e1604d394a01ff0548fe55c3a11f7d5c50fbef4c9fcef68a7fc0aeb3bdf5"},
+    {file = "yggdrasil_engine-2.0.1-cp313-abi3-manylinux2014_aarch64.whl", hash = "sha256:61d52d0b4cd6e8e099354f60fecb280532364bfd4d96fe41edf960c4fef37fdb"},
+    {file = "yggdrasil_engine-2.0.1-cp313-abi3-manylinux2014_x86_64.whl", hash = "sha256:6bafcf2fbd546449cc188ee597490520c6c5c792670be18173a4e1c7ca052e22"},
+    {file = "yggdrasil_engine-2.0.1-cp313-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:798301caf33ec23f9034a041b9fb97f928289afc4b08073f191c27a3659ba932"},
+    {file = "yggdrasil_engine-2.0.1-cp313-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:379f56a42dbbc764d05e18228fde904835aab646e9d0951203f6ebb06eb3432a"},
+    {file = "yggdrasil_engine-2.0.1-cp313-abi3-win_amd64.whl", hash = "sha256:33f773a88c3f59f74cb0691dd9f4e2196a62cf3d964cf6191a3b5e350899ab80"},
+    {file = "yggdrasil_engine-2.0.1-cp313-abi3-win_arm64.whl", hash = "sha256:5df2e77b28158dd374196313675bf00b1993d74c89c0a38e5e6e8b957556139b"},
+    {file = "yggdrasil_engine-2.0.1-cp38-abi3-macosx_11_0_arm64.whl", hash = "sha256:61cf8382d9c8ef39b5c623d62bc3509b73c623032acd917ad3acbfbf74a1a9ae"},
+    {file = "yggdrasil_engine-2.0.1-cp38-abi3-macosx_11_0_x86_64.whl", hash = "sha256:01cd605f9c3553aad6fe1fc6d820345080f55b99624cf8e3a0a0422518db1276"},
+    {file = "yggdrasil_engine-2.0.1-cp38-abi3-manylinux2014_aarch64.whl", hash = "sha256:8b60a7115d5e3591e90ab81a2da25fb7398fc18d61737a19a113e02e52aff3be"},
+    {file = "yggdrasil_engine-2.0.1-cp38-abi3-manylinux2014_x86_64.whl", hash = "sha256:018acf5e125fe8440847d19872a3accd4ae1dea0aefe6b68bd14080cdb907208"},
+    {file = "yggdrasil_engine-2.0.1-cp38-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:335557c279d3183ba91fdf07d14a5f044e6de1bc693fffb33aa87549bbe4c9a2"},
+    {file = "yggdrasil_engine-2.0.1-cp38-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:479adfa621ca580830cfd10cc932f778eaefd4be0961df1cd0495fb4264bf8c0"},
+    {file = "yggdrasil_engine-2.0.1-cp38-abi3-win_amd64.whl", hash = "sha256:b662bcb3a64fae8fef88deb0b7a9eb6065915fd6b81911bf0415497bb3785e81"},
+    {file = "yggdrasil_engine-2.0.1-cp38-abi3-win_arm64.whl", hash = "sha256:caf0c119e60bda3e2d0e729a7fd47c3dae6adc18ea6fdd6b16beabdb183163f5"},
+    {file = "yggdrasil_engine-2.0.1-cp39-abi3-macosx_11_0_arm64.whl", hash = "sha256:c834c4689c8329b82119df29d6c725a7fbad8a23df48872a5ff022b17fb3e106"},
+    {file = "yggdrasil_engine-2.0.1-cp39-abi3-macosx_11_0_x86_64.whl", hash = "sha256:69f8d5efa52c2426e8253aa3ec3f8acb8627da605fe067a1e97c283818b00060"},
+    {file = "yggdrasil_engine-2.0.1-cp39-abi3-manylinux2014_aarch64.whl", hash = "sha256:3cf3b10d00a53293f06406fa1a3ac9cc9c21e6a3f30f2151738f1586979fc6c6"},
+    {file = "yggdrasil_engine-2.0.1-cp39-abi3-manylinux2014_x86_64.whl", hash = "sha256:df9ded3887066a0ba95a65f70e87bb83fa709417ead7e0e735762d2098a55ed6"},
+    {file = "yggdrasil_engine-2.0.1-cp39-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:ed94bdb7c3a6c56391ed24882f56829ab1447d32c2ed94b9a2da0ef9cd37fa3a"},
+    {file = "yggdrasil_engine-2.0.1-cp39-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:6aa7371367a15c2a350d6ffe3f735a06a6b0ad2e639952279a6862ae1602c7ba"},
+    {file = "yggdrasil_engine-2.0.1-cp39-abi3-win_amd64.whl", hash = "sha256:f1ca70f947befbb9e30758863ae3dc135806f1a92d4374e7d0b05130d772d82f"},
+    {file = "yggdrasil_engine-2.0.1-cp39-abi3-win_arm64.whl", hash = "sha256:530ba9e259612200a034470c8fc6db340d877f6208eaa1954ccf46c10ac3a28e"},
 ]
 
 [[package]]
