@@ -1256,14 +1256,14 @@ files = [
 
 [[package]]
 name = "kessel-sdk"
-version = "2.10.0"
+version = "2.11.1"
 description = "Client SDK for Kessel."
 optional = false
 python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "kessel_sdk-2.10.0-py3-none-any.whl", hash = "sha256:40d2614eee0e611d27be6855e8c9fa8424dc9ee11ba2b5e1dd53a2eab189603c"},
-    {file = "kessel_sdk-2.10.0.tar.gz", hash = "sha256:a38fa0ce6d904cffaee96a15e0637f99ce17310279ecaa5201842d506b8c0f97"},
+    {file = "kessel_sdk-2.11.1-py3-none-any.whl", hash = "sha256:f38b4cf2259768367cb1e939b3df1730beb95aa04b14a27785dc6ba77f5ea6b6"},
+    {file = "kessel_sdk-2.11.1.tar.gz", hash = "sha256:c1c1b8ff9ca31c8179f768ab797ad9f59b599c31aec9115ef8a4395a9b173693"},
 ]
 
 [package.dependencies]
@@ -1276,7 +1276,7 @@ types-protobuf = ">=6.30,<7.0"
 
 [package.extras]
 auth = ["google-auth", "requests", "requests-oauthlib"]
-dev = ["black (>=25.12.0,<25.13.0)", "flake8 (>=7.3.0,<7.4.0)", "pytest", "pytest-asyncio"]
+dev = ["black (>=25.12.0,<25.13.0)", "flake8 (>=7.3,<7.6)", "pytest", "pytest-asyncio"]
 
 [[package]]
 name = "launchdarkly-eventsource"
