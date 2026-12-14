@@ -61,7 +61,6 @@ if CLOWDER_ENABLED:
     KAFKA_BOOTSTRAP_SERVERS = KafkaServers
     INVENTORY_EVENTS_TOPIC = KafkaTopics["platform.inventory.events"].name
     ENGINE_RESULT_TOPIC = KafkaTopics["platform.engine.results"].name
-    NOTIFICATIONS_TOPIC = KafkaTopics["platform.notifications.ingress"].name
     ROS_EVENTS_TOPIC = KafkaTopics["ros.events"].name
     RBAC_SVC_URL, RBAC_CA_PATH, RBAC_AUTHENTICATED = resolve_rbac_endpoint()
     # Todo: Load Kessel app from clowdapp
@@ -112,7 +111,6 @@ else:
     KESSEL_HOST = os.getenv("KESSEL_HOST", "localhost")
     KESSEL_PORT = os.getenv("KESSEL_PORT", "9081")
     KESSEL_URL = os.getenv("KESSEL_URL", f"{KESSEL_HOST}:{KESSEL_PORT}")
-    NOTIFICATIONS_TOPIC = os.getenv("NOTIFICATIONS_TOPIC", "platform.notifications.ingress")
     ROS_EVENTS_TOPIC = os.getenv("ROS_EVENTS_TOPIC", "ros.events")
     TLS_CA_PATH = os.getenv("TLS_CA_PATH", None)
     RBAC_CA_PATH = TLS_CA_PATH
