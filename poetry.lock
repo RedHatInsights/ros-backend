@@ -1176,14 +1176,14 @@ files = [
 
 [[package]]
 name = "insights-core"
-version = "3.6.11"
+version = "3.8.8"
 description = "Insights Core is a data collection and analysis framework"
 optional = false
 python-versions = ">=2.7"
 groups = ["main"]
 files = [
-    {file = "insights_core-3.6.11-py3-none-any.whl", hash = "sha256:696d818554af484da45dd765df0c68d37376c5a5d1cc2ba8af849e2efcfa92a7"},
-    {file = "insights_core-3.6.11.tar.gz", hash = "sha256:f57fc6b1e241ba9c0d0bd27a1579b7c4b8dfcc772c01a18f6a08cd0707da8e94"},
+    {file = "insights_core-3.8.8-py3-none-any.whl", hash = "sha256:c624b6f3c1ddb38cd4b75da7366c154477388858d993d30eb64f075232abba7c"},
+    {file = "insights_core-3.8.8.tar.gz", hash = "sha256:2df06c051eac696a91e16bbcec014ad7cd1f4d328c8834c9071e60ec018710bc"},
 ]
 
 [package.dependencies]
@@ -1198,19 +1198,18 @@ lockfile = "*"
 pyyaml = "*"
 redis = "*"
 requests = "*"
-rpm = {version = "*", markers = "python_version >= \"3.6\""}
-six = "*"
+rpm = "*"
 
 [package.extras]
 client = ["oyaml", "python-gnupg (==0.4.6)"]
 client-develop = ["oyaml", "pre-commit", "python-gnupg (==0.4.6)", "wheel"]
 cluster = ["ansible", "pandas"]
 develop = ["pre-commit", "wheel"]
-docs = ["MarkupSafe", "Pygments", "Sphinx", "colorama", "docutils", "ipython", "jedi", "nbsphinx", "sphinx_rtd_theme"]
+docs = ["MarkupSafe", "Pygments", "Sphinx (<=8.2.3)", "colorama", "docutils", "ipython (<8.7.0) ; python_version <= \"3.6\"", "ipython ; python_version > \"3.6\"", "jedi", "nbsphinx", "sphinx_rtd_theme"]
 linting = ["flake8"]
 openshift = ["openshift"]
 optional = ["colorama", "python-cjson", "python-logstash", "python-statsd", "watchdog"]
-testing = ["coverage", "mock (==2.0.0)", "pytest (>=4.6.0,<4.7.0) ; python_version == \"2.7\"", "pytest ; python_version >= \"3\"", "pytest-cov"]
+testing = ["coverage", "pytest", "pytest-cov"]
 
 [[package]]
 name = "itsdangerous"
@@ -2758,4 +2757,4 @@ type = ["pytest-mypy (>=1.0.1) ; platform_python_implementation != \"PyPy\""]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "7588b102e980c561bfb757c1d6f269ec856198d564cd1fe414ea18c394c59bb9"
+content-hash = "6bf3f1e5d04e186a5116bffdfd378790b7b1143cc325c741f4fb3999809ec5fc"
