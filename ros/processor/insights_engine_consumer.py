@@ -1,5 +1,5 @@
 import json
-from ros.lib import consume, produce
+from ros.lib import consume
 from ros.lib.app import app
 from ros.extensions import db, cache
 from datetime import datetime, timezone
@@ -14,7 +14,6 @@ from ros.lib.config import (
     UNLEASH_ROS_V2_FLAG
 )
 from ros.processor.process_archive import get_performance_profile
-from ros.processor.notification_event_producer import new_suggestion_event
 from ros.lib.cw_logging import commence_cw_log_streaming, threadctx
 from prometheus_client import start_http_server
 from ros.lib.constants import SystemStatesWithKeys
@@ -30,8 +29,6 @@ from ros.processor.metrics import (processor_requests_success,
 from ros.lib.unleash import is_feature_flag_enabled
 
 LOG = get_logger(__name__)
-
-producer = None
 
 
 def topmost_candidate_from_rule_hit(reports, state_key):
@@ -60,10 +57,6 @@ class InsightsEngineConsumer:
 
     def run(self):
         LOG.info(f"{self.prefix} - Processor is running. Awaiting msgs.")
-
-        # initialize producer
-        global producer
-        producer = produce.init_producer()
 
         for msg in iter(self):
             if msg.error():
@@ -156,10 +149,6 @@ class InsightsEngineConsumer:
                         f"inventory id: {host['id']} as {SystemStatesWithKeys[state_key].value}"
                     )
 
-                # get previous state of the system
-                system_previous_state = db.session.scalar(db.select(System.state)
-                                                          .filter(System.inventory_id == host['id']))
-
                 system_attrs = {
                     'tenant_id': account.id,
                     'inventory_id': host['id'],
@@ -171,9 +160,6 @@ class InsightsEngineConsumer:
                     'cloud_provider': system_metadata.get('cloud_provider'),
                     'groups': host.get('groups', [])
                 }
-
-                # get current state of the system
-                system_current_state = system_attrs['state']
 
                 if reports and 'states' in reports[0]['details'].keys():
                     substates = reports[0]['details']['states']
@@ -241,11 +227,6 @@ class InsightsEngineConsumer:
                 )
                 db.session.commit()
 
-                # Trigger event for notification
-                self.trigger_notification(
-                    system.inventory_id, account, host, platform_metadata, system_previous_state, system_current_state
-                )
-
                 processor_requests_success.labels(
                     reporter=self.reporter, org_id=account.org_id
                 ).inc()
@@ -262,20 +243,6 @@ class InsightsEngineConsumer:
                     f"belonging to account: {account.account} "
                     f"and org_id: {account.org_id} - {repr(err)}"
                 )
-
-    def trigger_notification(
-            self, inventory_id, account, host, platform_metadata, system_previous_state, system_current_state
-    ):
-        if system_previous_state is not None:
-            if system_current_state not in (
-                SystemStatesWithKeys.OPTIMIZED.value,
-                system_previous_state
-            ):
-                LOG.info(
-                    f"{self.prefix} - Triggering a new suggestion event for the system: {inventory_id} belonging"
-                    f" to account: {account.account} ({account.id}) and org_id: {account.org_id}"
-                )
-                new_suggestion_event(host, platform_metadata, system_previous_state, system_current_state, producer)
 
 
 if __name__ == "__main__":

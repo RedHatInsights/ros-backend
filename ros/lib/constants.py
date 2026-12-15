@@ -71,9 +71,3 @@ class Suggestions(Enum):
     NEWLINE_SEPARATOR = "\n"
     RULES_COLUMNS = ["rule_id", "description", "reason", "resolution", "condition"]
     INSTANCE_PRICE_UNIT = "USD/hour"
-
-
-class Notification(Enum):
-    BUNDLE = "rhel"
-    APPLICATION = "resource-optimization"
-    EVENT_TYPE = "new-suggestion"
